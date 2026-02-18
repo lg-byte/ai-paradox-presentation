@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The AI Paradox - ThyssenKrupp AI Community</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/reveal.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/theme/black.min.css">
+    
+    <style>
+        /* ThyssenKrupp Corporate Fonts - Web Safe */
+        body {
+            font-family: 'Helvetica Neue', 'Segoe UI', Helvetica, Arial, sans-serif;
+        }
+
+        /* ThyssenKrupp Brand Variables */
+        :root {
+            --tk-blue: #00A0F5;
+            --tk-gray: #4B5564;
+            --tk-white: #FFFFFF;
+            --tk-orange: #E85A00;
+            --tk-petrol: #006064;
+            --tk-dark: #1a1a1a;
+        }
+
+        /* Global Styles */
+        .reveal {
+            background: linear-gradient(135deg, var(--tk-dark) 0%, #2a2a2a 100%);
+        }
+
+        .reveal .slides {
+            text-align: left;
+        }
+
+        .reveal h1, .reveal h2, .reveal h3 {
+            font-weight: bold;
+            text-transform: none;
+            line-height: 1.2;
+            margin-bottom: 1em;
+        }
+
+        .reveal h1 {
+            font-size: 3.2em;
+            color: var(--tk-blue);
+            text-shadow: 0 0 30px rgba(0, 160, 245, 0.4);
+            letter-spacing: -0.02em;
+        }
+
+        .reveal h2 {
+            font-size: 2.4em;
+            color: var(--tk-blue);
+            letter-spacing: -0.01em;
+        }
+
+        .reveal h3 {
+            font-size: 1.8em;
+            color: var(--tk-white);
+            letter-spacing: -0.01em;
+        }
+
+        .reveal p {
+            font-weight: normal;
+            font-size: 1.2em;
+            line-height: 1.6;
+            color: var(--tk-white);
+            margin-bottom: 1em;
+        }
+
+        .reveal ul li {
+            font-size: 1.1em;
+            color: var(--tk-white);
+            margin-bottom: 0.8em;
+            list-style: none;
+            position: relative;
+            padding-left: 2em;
+            line-height: 1.5;
+        }
+
+        .reveal ul li:before {
+            content: "▶";
+            position: absolute;
+            left: 0;
+            color: var(--tk-blue);
+            font-weight: bold;
+            font-size: 0.9em;
+            top: 0.1em;
+        }
+
+        /* Logo Watermark */
+        .tk-logo {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            opacity: 0.2;
+            z-index: 1000;
+            background: var(--tk-blue);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: white;
+            font-weight: bold;
+        }
+
+        /* Slide-specific styles */
+        .title-slide {
+            display: flex !important;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center !important;
+            height: 100vh;
+            background: radial-gradient(ellipse at center, rgba(0, 160, 245, 0.15) 0%, var(--tk-dark) 70%);
+        }
+
+        .title-slide .subtitle {
+            font-size: 1.4em;
+            color: var(--tk-gray);
+            font-weight: 500;
+            margin-top: 0.5em;
+            letter-spacing: 0.02em;
+        }
+
+        .paradox-card {
+            background: linear-gradient(135deg, rgba(0, 160, 245, 0.08) 0%, rgba(75, 85, 100, 0.05) 100%);
+            border-left: 5px solid var(--tk-blue);
+            padding: 2rem;
+            margin: 1.5rem 0;
+            border-radius: 12px;
+            box-shadow: 0 12px 40px rgba(0, 160, 245, 0.15);
+        }
+
+        .insight-box {
+            background: rgba(232, 90, 0, 0.08);
+            border: 2px solid var(--tk-orange);
+            padding: 1.8rem;
+            border-radius: 12px;
+            margin: 1.5rem 0;
+            position: relative;
+        }
+
+        .insight-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--tk-orange), var(--tk-blue));
+        }
+
+        .insight-box .label {
+            color: var(--tk-orange);
+            font-weight: bold;
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 0.8em;
+        }
+
+        .stats-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin: 2.5rem 0;
+        }
+
+        .stat-card {
+            background: rgba(0, 160, 245, 0.06);
+            border: 1px solid rgba(0, 160, 245, 0.3);
+            padding: 2.5rem;
+            border-radius: 16px;
+            text-align: center;
+            position: relative;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--tk-blue);
+        }
+
+        .stat-number {
+            font-size: 4.5em;
+            font-weight: bold;
+            color: var(--tk-blue);
+            line-height: 0.9;
+            margin-bottom: 0.3em;
+        }
+
+        .stat-label {
+            font-size: 1.1em;
+            color: var(--tk-white);
+            margin-top: 0.5em;
+            font-weight: 500;
+        }
+
+        .principle-grid {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 2rem;
+            align-items: center;
+            margin: 2rem 0;
+            padding: 1.5rem;
+            border-radius: 12px;
+            background: rgba(0, 160, 245, 0.03);
+        }
+
+        .principle-number {
+            font-size: 3.5em;
+            font-weight: bold;
+            color: var(--tk-blue);
+            text-align: center;
+            min-width: 100px;
+            position: relative;
+        }
+
+        .principle-number::after {
+            content: '';
+            position: absolute;
+            right: -1rem;
+            top: 50%;
+            width: 2px;
+            height: 60px;
+            background: var(--tk-blue);
+            transform: translateY(-50%);
+            opacity: 0.3;
+        }
+
+        .principle-content h3 {
+            margin-bottom: 0.5em;
+            color: var(--tk-blue);
+        }
+
+        .playbook-step {
+            background: linear-gradient(135deg, rgba(0, 96, 100, 0.08) 0%, rgba(0, 160, 245, 0.03) 100%);
+            border-left: 5px solid var(--tk-petrol);
+            padding: 2rem;
+            margin: 1.5rem 0;
+            border-radius: 12px;
+            position: relative;
+        }
+
+        .playbook-step::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--tk-petrol), var(--tk-blue));
+        }
+
+        .playbook-step .step-title {
+            color: var(--tk-petrol);
+            font-weight: bold;
+            font-size: 1.4em;
+            margin-bottom: 0.8em;
+            letter-spacing: -0.01em;
+        }
+
+        .quote-slide {
+            display: flex !important;
+            align-items: center;
+            justify-content: center;
+            text-align: center !important;
+            background: radial-gradient(circle at center, rgba(0, 160, 245, 0.08) 0%, var(--tk-dark) 100%);
+        }
+
+        .quote-text {
+            font-size: 2.4em;
+            font-weight: 500;
+            color: var(--tk-white);
+            line-height: 1.3;
+            font-style: italic;
+            max-width: 85%;
+            position: relative;
+            letter-spacing: -0.01em;
+        }
+
+        .quote-text::before,
+        .quote-text::after {
+            content: '"';
+            font-size: 1.5em;
+            color: var(--tk-blue);
+            opacity: 0.6;
+        }
+
+        /* Progress indicator */
+        .reveal .progress {
+            color: var(--tk-blue);
+            height: 4px;
+        }
+
+        /* Navigation controls */
+        .reveal .controls {
+            color: var(--tk-blue);
+        }
+
+        .reveal .controls button {
+            color: var(--tk-blue);
+        }
+
+        /* Background patterns */
+        .pattern-bg {
+            background-image: 
+                radial-gradient(circle at 25% 25%, rgba(0, 160, 245, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 75% 75%, rgba(0, 96, 100, 0.05) 0%, transparent 50%);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .reveal h1 { font-size: 2.4em; }
+            .reveal h2 { font-size: 1.8em; }
+            .stats-container { grid-template-columns: 1fr; gap: 1.5rem; }
+            .principle-grid { grid-template-columns: 1fr; text-align: center; }
+            .principle-number::after { display: none; }
+            .quote-text { font-size: 1.8em; }
+            .tk-logo { width: 40px; height: 40px; bottom: 20px; right: 20px; font-size: 14px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="reveal">
+        <!-- Simple Logo -->
+        <div class="tk-logo">TK</div>
+        
+        <div class="slides">
+            <!-- Title Slide -->
+            <section class="title-slide">
+                <h1>The AI Paradox</h1>
+                <p class="subtitle">(and how to overcome it)</p>
+                <div style="margin-top: 3rem; font-size: 1.1em; color: #4B5564;">
+                    <p>ThyssenKrupp AI Community</p>
+                    <p>February 2026</p>
+                </div>
+            </section>
+
+            <!-- The Paradox Introduction -->
+            <section class="pattern-bg">
+                <h2>What We Expected</h2>
+                <div class="paradox-card">
+                    <ul>
+                        <li class="fragment">If a person can do PhD-level math, they know 6.9 > 6.11</li>
+                        <li class="fragment">Yet AI models often fail at this basic reasoning</li>
+                    </ul>
+                </div>
+                <div class="paradox-card">
+                    <ul>
+                        <li class="fragment">If someone can write articles and understand complex texts</li>
+                        <li class="fragment">They can count the "r"s in "strawberry"</li>
+                        <li class="fragment">But AI struggles with this simple task</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Core Truth -->
+            <section class="quote-slide">
+                <div class="quote-text">
+                    All neural nets take in numbers<br>
+                    and spit out other numbers.<br><br>
+                    Everything else is about<br>
+                    <span style="color: #00A0F5;">interpretation</span>.
+                </div>
+            </section>
+
+            <!-- Deep Learning Characteristics -->
+            <section>
+                <h2>Key Characteristics of Deep Learning</h2>
+                <div class="principle-grid">
+                    <div class="principle-content">
+                        <ul>
+                            <li class="fragment">Based on massive pattern recognition</li>
+                            <li class="fragment">Intuitive rather than logical</li>
+                            <li class="fragment">Often cannot explain why decisions are made</li>
+                            <li class="fragment">"Black box" nature of decision-making</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Where AI Fails -->
+            <section>
+                <h2>Where Modern AI Falls Short</h2>
+                <div class="insight-box">
+                    <div class="label">Critical Insight</div>
+                    <p>When you examine where current models fail, it's predominantly in areas requiring <strong style="color: #00A0F5;">reasoning</strong> — especially logical reasoning in messy, real-world scenarios.</p>
+                </div>
+            </section>
+
+            <!-- The Script is Flipped -->
+            <section>
+                <h2>The Script is Flipped</h2>
+                <div class="stats-container">
+                    <div class="stat-card fragment">
+                        <div class="stat-label">We thought AI would excel at:</div>
+                        <h3 style="color: #00A0F5;">Logic & Reasoning</h3>
+                    </div>
+                    <div class="stat-card fragment">
+                        <div class="stat-label">We thought AI would struggle with:</div>
+                        <h3 style="color: #E85A00;">Creativity</h3>
+                    </div>
+                </div>
+                <div class="insight-box fragment">
+                    <div class="label">Reality Check</div>
+                    <p><strong>AI excels at intuitive pattern recognition and struggles with logic</strong></p>
+                </div>
+            </section>
+
+            <!-- Human Advantage -->
+            <section>
+                <h2>The Human Advantage</h2>
+                <div class="paradox-card">
+                    <h3>Maybe Being Human Is About:</h3>
+                    <p>Being able to seamlessly transition between <span style="color: #00A0F5;">intuition</span> and <span style="color: #E85A00;">reasoning</span> in the messy real world — something AI cannot yet do effectively.</p>
+                </div>
+            </section>
+
+            <!-- The Business Paradox -->
+            <section>
+                <h2>The Paradox</h2>
+                <div class="stats-container">
+                    <div class="stat-card fragment">
+                        <div class="stat-number">>75%</div>
+                        <div class="stat-label">High Ambition</div>
+                        <p style="font-size: 0.9em; margin-top: 1rem;">of executives rank AI as a top three strategic priority</p>
+                    </div>
+                    <div class="stat-card fragment">
+                        <div class="stat-number"><25%</div>
+                        <div class="stat-label">Low Value Realization</div>
+                        <p style="font-size: 0.9em; margin-top: 1rem;">report seeing significant value from AI</p>
+                    </div>
+                </div>
+                <div class="insight-box fragment">
+                    <div class="label">Key Insight</div>
+                    <p>Despite strong belief that AI value will materialize, most organizations struggle to bridge the gap between ambition and actual results.</p>
+                </div>
+            </section>
+
+            <!-- Core Principle -->
+            <section class="quote-slide">
+                <div class="quote-text">
+                    Success Isn't About<br>
+                    <span style="color: #E85A00;">Better Algorithms</span>
+                </div>
+            </section>
+
+            <!-- 10-20-70 Principle -->
+            <section>
+                <h2>The 10-20-70 Principle</h2>
+                <div class="principle-grid fragment">
+                    <div class="principle-number">10%</div>
+                    <div class="principle-content">
+                        <h3>ALGORITHMS</h3>
+                    </div>
+                </div>
+                <div class="principle-grid fragment">
+                    <div class="principle-number">20%</div>
+                    <div class="principle-content">
+                        <h3>TECHNOLOGY & DATA</h3>
+                    </div>
+                </div>
+                <div class="principle-grid fragment">
+                    <div class="principle-number" style="color: #E85A00;">70%</div>
+                    <div class="principle-content">
+                        <h3 style="color: #E85A00;">PEOPLE & PROCESSES</h3>
+                    </div>
+                </div>
+            </section>
+
+            <!-- What AI Champions Focus On -->
+            <section>
+                <h2>What AI Champions Focus On</h2>
+                <ul>
+                    <li class="fragment"><strong>Reimagine workflows</strong><br>
+                        <small style="color: #4B5564;">Don't start with current processes and add AI; Ask: "How do I want work to be done in an ideal world?"</small></li>
+                    <li class="fragment"><strong>Change culture</strong></li>
+                    <li class="fragment"><strong>Hire talent</strong></li>
+                    <li class="fragment"><strong>Upskill workforce</strong></li>
+                </ul>
+            </section>
+
+            <!-- AI Playbook -->
+            <section>
+                <h2>AI Playbook</h2>
+                <div class="playbook-step fragment">
+                    <div class="step-title">1. DEPLOY: 10-20% Gains with Off-the-Shelf Tools</div>
+                    <p>Arm workforce with existing AI solutions for everyday tasks to get productivity gains</p>
+                </div>
+                <div class="playbook-step fragment">
+                    <div class="step-title">2. RESHAPE: Enhance Critical Functions by 30-50%</div>
+                    <p>Radically improve the efficiency, speed, and quality of your most important business units</p>
+                </div>
+                <div class="playbook-step fragment">
+                    <div class="step-title">3. INVENT: Create New Value and Build Lasting Advantage</div>
+                    <p>Use AI to generate entirely new products, services, and business models that redefine markets</p>
+                </div>
+            </section>
+
+            <!-- Final Message 1 -->
+            <section class="quote-slide">
+                <div class="quote-text">
+                    It took us 100 years to add<br>
+                    wheels to luggage.<br><br>
+                    Don't underestimate the forces<br>
+                    that balance the pace of<br>
+                    <span style="color: #00A0F5;">technology diffusion</span>.
+                </div>
+            </section>
+
+            <!-- Final Message 2 -->
+            <section class="pattern-bg">
+                <h2>The Real Opportunity</h2>
+                <div class="insight-box">
+                    <p>Enterprise companies should focus—not on building models, but on <strong style="color: #00A0F5;">applying them with precision</strong>.</p>
+                </div>
+                <div class="paradox-card">
+                    <p>The opportunity isn't to create the next GPT. It's to <strong>embed AI into the backbone of the business</strong>—product design, operations, compliance, HR, finance—where small changes will add up.</p>
+                </div>
+            </section>
+
+            <!-- Thank You -->
+            <section class="title-slide">
+                <h1>Thank You</h1>
+                <p class="subtitle">Questions & Discussion</p>
+                <div style="margin-top: 3rem; font-size: 1em; color: #4B5564;">
+                    <p>ThyssenKrupp AI Community</p>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/reveal.min.js"></script>
+    <script>
+        // Ultra-minimal JavaScript - NO custom event handlers
+        Reveal.initialize({
+            hash: false,
+            controls: true,
+            progress: true,
+            center: false,
+            transition: 'slide',
+            transitionSpeed: 'default',
+            backgroundTransition: 'fade'
+        });
+    </script>
+</body>
+</html>
